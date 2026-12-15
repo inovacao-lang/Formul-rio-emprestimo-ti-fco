@@ -11,7 +11,7 @@
 <!-- Fonte institucional via Google Fonts, com fallback para fontes do sistema -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <!-- Firebase (Firestore) — armazenamento em nuvem, acesso público sem login. Versão fixada por segurança. -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -24,19 +24,23 @@
    abaixo. Todo o restante do CSS referencia estas variáveis.
    ======================================================================= */
 :root{
-  --creme:      #F5F3EF; /* off-white / papel — fundo geral */
+  --creme:      #EEEEEE; /* cinza-claro do site nossafco.com.br — fundo geral */
+  --azul-fco:   #2165AF; /* azul institucional do site (cabeçalho, títulos de seção) */
+  --azul-fco-escuro:#2B5398; /* azul escuro do degradê do site */
+  --azul-claro: #9FD1F2; /* azul claro do degradê do site */
+  --azul-gelo:  #EDF3FC; /* fundo de realce suave */
   --azul-vivo:  #0063F2; /* cor primária, botões e destaques */
   --azul-marinho:#0F2B56; /* títulos, cabeçalho, texto de destaque, borda do logo */
   --ambar:      #FFBA00; /* avisos, estados de atenção */
   --vinho:      #A10A37; /* erros, campos obrigatórios, exclusão */
-  --preto-fosco:#1A1A1A; /* texto padrão do corpo (preto fosco, minimalista) */
+  --preto-fosco:#444242; /* texto padrão do corpo (igual ao site) */
 
   --branco: #FFFFFF;
-  --cinza-borda: #E4E0D7;
-  --cinza-texto: #6B675E;
+  --cinza-borda: #DCDCDC;
+  --cinza-texto: #6B6969;
   --sombra: 0 1px 2px rgba(20,18,15,0.05);
-  --raio: 14px;
-  --fonte: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --raio: 6px;
+  --fonte: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 *{ box-sizing: border-box; }
@@ -50,44 +54,45 @@ body{
   padding-bottom: 80px;
 }
 
-h1,h2,h3{ color: var(--azul-marinho); margin:0 0 4px; letter-spacing:-0.01em; }
+h1,h2,h3{ color: var(--azul-fco); margin:0 0 4px; font-weight:600; }
 
 /* =========================== NAVEGAÇÃO (abas) ========================= */
 .topnav{
   position: sticky; top:0; z-index:50;
-  background: var(--azul-marinho);
+  background: linear-gradient(90deg, var(--azul-claro) 0%, var(--azul-fco) 39%);
   display:flex; gap:4px; padding: 12px 24px;
   flex-wrap: wrap;
 }
 .topnav button{
   background: transparent;
-  color: var(--creme);
-  border: 1px solid rgba(249,242,234,0.35);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.45);
   padding: 8px 16px;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor:pointer;
   font-family: var(--fonte);
   font-weight:600;
   font-size: 0.92rem;
   transition: background .15s ease;
 }
-.topnav button:hover{ background: rgba(249,242,234,0.12); }
+.topnav button:hover{ background: rgba(255,255,255,0.16); }
 .topnav button[aria-selected="true"]{
-  background: var(--azul-vivo);
-  border-color: var(--azul-vivo);
+  background: #fff;
+  color: var(--azul-fco);
+  border-color: #fff;
 }
 .topnav-manual{
   margin-left:auto;
   align-self:center;
-  color: var(--creme);
+  color: #fff;
   text-decoration:none;
   font-weight:600;
   font-size:0.92rem;
   padding: 8px 16px;
-  border: 1px solid rgba(249,242,234,0.35);
-  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 4px;
 }
-.topnav-manual:hover{ background: rgba(249,242,234,0.12); }
+.topnav-manual:hover{ background: rgba(255,255,255,0.16); }
 
 .container{
   max-width: 1000px;
@@ -97,8 +102,8 @@ h1,h2,h3{ color: var(--azul-marinho); margin:0 0 4px; letter-spacing:-0.01em; }
 
 /* ============================= CABEÇALHO =============================== */
 .header-card{
-  background: var(--branco);
-  border: 1px solid var(--cinza-borda);
+  background: linear-gradient(250deg, var(--azul-claro) 0%, var(--azul-fco-escuro) 55%);
+  border: none;
   border-radius: var(--raio);
   box-shadow: var(--sombra);
   padding: 36px 40px;
@@ -110,18 +115,18 @@ h1,h2,h3{ color: var(--azul-marinho); margin:0 0 4px; letter-spacing:-0.01em; }
   margin-bottom: 40px;
 }
 .header-brand{ display:flex; align-items:center; gap:16px; }
-.header-logo-img{ height:56px; width:auto; display:block; }
+.header-logo-img{ height:56px; width:auto; display:block; filter: brightness(0) invert(1); } /* logo branca sobre o degradê */
 .header-title{ flex:1; text-align:center; }
-.header-title h1{ font-size:1.5rem; letter-spacing:-0.02em; }
-.header-title p{ margin:4px 0 0; color:var(--cinza-texto); font-size:0.9rem;}
+.header-title h1{ font-size:1.6rem; font-weight:300; color:#fff; letter-spacing:0; }
+.header-title p{ margin:4px 0 0; color:rgba(255,255,255,0.92); font-size:0.9rem; font-weight:300;}
 
 .header-meta{
   text-align:right;
   font-size:0.9rem;
   color: var(--azul-marinho);
-  background: var(--creme);
-  border: 1px dashed var(--azul-vivo);
-  border-radius: 8px;
+  background: rgba(255,255,255,0.96);
+  border: none;
+  border-radius: 4px;
   padding: 10px 16px;
   min-width: 220px;
 }
@@ -138,11 +143,10 @@ h1,h2,h3{ color: var(--azul-marinho); margin:0 0 4px; letter-spacing:-0.01em; }
 }
 .section-card legend, .section-card > h2{
   font-size: 1.05rem;
-  font-weight:700;
-  color: var(--azul-marinho);
-  letter-spacing:-0.01em;
+  font-weight:600;
+  color: var(--azul-fco);
   padding:0 0 16px;
-  border-bottom: 2px solid var(--creme);
+  border-bottom: 2px solid var(--azul-gelo);
   margin-bottom: 24px;
   width:100%;
 }
@@ -167,7 +171,7 @@ input[type=date], input[type=number], select, textarea{
   font-size: 0.95rem;
   padding: 10px 12px;
   border: 1.5px solid var(--cinza-borda);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--branco);
   color: var(--preto-fosco);
   width:100%;
@@ -197,7 +201,7 @@ input.campo-invalido, select.campo-invalido, textarea.campo-invalido{
 .table-wrap{ overflow-x:auto; }
 table.equip-table{ width:100%; border-collapse: collapse; min-width: 760px; }
 table.equip-table th{
-  background: var(--azul-marinho); color: var(--creme);
+  background: var(--azul-fco); color: #fff;
   text-align:left; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.03em;
   padding: 9px 8px;
 }
@@ -217,7 +221,7 @@ table.equip-table td.col-remover{ text-align:center; }
   font-weight:700;
   font-size:0.9rem;
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: 4px;
   border:2px solid transparent;
   cursor:pointer;
   transition: filter .15s ease, transform .05s ease;
@@ -295,7 +299,7 @@ table.equip-table td.col-remover{ text-align:center; }
 table.tabela-gestao{ width:100%; border-collapse:collapse; min-width:820px; }
 table.tabela-gestao th{
   text-align:left; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.03em;
-  color:var(--branco); background:var(--azul-marinho); padding:10px 10px;
+  color:var(--branco); background:var(--azul-fco); padding:10px 10px;
 }
 table.tabela-gestao td{ padding:9px 10px; border-bottom:1px solid var(--cinza-borda); font-size:0.88rem; }
 table.tabela-gestao tr.linha-emprestimo{ cursor:pointer; }
@@ -319,10 +323,17 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
 
 [hidden]{ display:none !important; }
 
+/* ================================ RODAPÉ ================================== */
+.site-footer{
+  margin-top:40px; padding:28px 24px; text-align:center; color:#fff; font-size:0.85rem; font-weight:300;
+  background: linear-gradient(250deg, var(--azul-claro) 0%, var(--azul-fco-escuro) 55%);
+}
+.site-footer strong{ font-weight:600; }
+
 /* =============================== IMPRESSÃO ================================ */
 @media print{
   body{ background:#fff; padding:0; }
-  .topnav, .actions-row, .btn, .barra-final, .toast, #view-management,
+  .site-footer, .topnav, .actions-row, .btn, .barra-final, .toast, #view-management,
   .btn-icon-remover, table.equip-table th.th-remover, table.equip-table td.col-remover{
     display:none !important;
   }
@@ -654,6 +665,8 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
 </section>
 
 </div><!-- /container -->
+
+<footer class="site-footer"><strong>Faculdade FCO</strong> · Coordenação de Tecnologia da Informação</footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
