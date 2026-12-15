@@ -102,8 +102,8 @@ h1,h2,h3{ color: var(--azul-fco); margin:0 0 4px; font-weight:600; }
 
 /* ============================= CABEÇALHO =============================== */
 .header-card{
-  background: linear-gradient(250deg, var(--azul-claro) 0%, var(--azul-fco-escuro) 55%);
-  border: none;
+  background: var(--branco);
+  border: 1px solid var(--cinza-borda);
   border-radius: var(--raio);
   box-shadow: var(--sombra);
   padding: 36px 40px;
@@ -115,16 +115,16 @@ h1,h2,h3{ color: var(--azul-fco); margin:0 0 4px; font-weight:600; }
   margin-bottom: 40px;
 }
 .header-brand{ display:flex; align-items:center; gap:16px; }
-.header-logo-img{ height:56px; width:auto; display:block; filter: brightness(0) invert(1); } /* logo branca sobre o degradê */
+.header-logo-img{ height:56px; width:auto; display:block; }
 .header-title{ flex:1; text-align:center; }
-.header-title h1{ font-size:1.6rem; font-weight:300; color:#fff; letter-spacing:0; }
-.header-title p{ margin:4px 0 0; color:rgba(255,255,255,0.92); font-size:0.9rem; font-weight:300;}
+.header-title h1{ font-size:1.6rem; font-weight:300; color:var(--azul-fco); letter-spacing:0; }
+.header-title p{ margin:4px 0 0; color:var(--cinza-texto); font-size:0.9rem; font-weight:300;}
 
 .header-meta{
   text-align:right;
   font-size:0.9rem;
   color: var(--azul-marinho);
-  background: rgba(255,255,255,0.96);
+  background: var(--azul-gelo);
   border: none;
   border-radius: 4px;
   padding: 10px 16px;
