@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Acesso público, sem login (decisão institucional): qualquer visitante pode ler, criar e
+// atualizar empréstimos. Não há regra de exclusão — o formulário não expõe essa função.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /emprestimos/{id} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if false;
+    }
+
+    // Contador sequencial dos códigos EMP-000123 (usado na transação de novo empréstimo)
+    match /config/contador {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['ultimo'])
+                            && request.resource.data.ultimo is int;
+      allow delete: if false;
+    }
+  }
+}

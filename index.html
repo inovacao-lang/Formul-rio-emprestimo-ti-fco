@@ -13,8 +13,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Cliente Supabase (armazenamento em nuvem, acesso público sem login). Versão fixada por segurança. -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.js"></script>
+<!-- Firebase (Firestore) — armazenamento em nuvem, acesso público sem login. Versão fixada por segurança. -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <style>
 /* =======================================================================
@@ -658,15 +659,24 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
 
 <script>
 /* =========================================================================
-   ESTADO GERAL E BANCO DE DADOS (Supabase — acesso público, sem login)
+   ESTADO GERAL E BANCO DE DADOS (Firebase Firestore — acesso público, sem login)
    ========================================================================= */
-// CONEXÃO: para apontar este formulário para outro projeto Supabase, troque a URL e a chave
-// publicável abaixo (Project Settings > API Keys no painel do Supabase). A chave publicável
-// é segura para expor no navegador: o controle de acesso real é feito pelas políticas de
-// Row Level Security (RLS) configuradas na tabela "emprestimos".
-const SUPABASE_URL = 'https://jjjqklbdtntknoyidutz.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KvWMWcthbmNdgtRUkCjLBw_5BBLxJ_X';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+// CONEXÃO: para apontar este formulário para outro projeto Firebase, troque o objeto abaixo
+// (Configurações do projeto > Seus apps > Config do SDK). A apiKey do Firebase é segura para
+// expor no navegador: o controle de acesso real é feito pelas regras de segurança do Firestore
+// (arquivo firestore.rules).
+const firebaseConfig = {
+  apiKey: 'AIzaSyCvQumrFC_XnaAstUvLR8qRdzR1LuxNHVc',
+  authDomain: 'emprestimo-ti-fco.firebaseapp.com',
+  projectId: 'emprestimo-ti-fco',
+  storageBucket: 'emprestimo-ti-fco.firebasestorage.app',
+  messagingSenderId: '902813416747',
+  appId: '1:902813416747:web:a6475da83e18ad50d0996e'
+};
+firebase.initializeApp(firebaseConfig);
+const firestoreDb = firebase.firestore();
+const colEmprestimos = firestoreDb.collection('emprestimos');
+const docContador = firestoreDb.collection('config').doc('contador'); // { ultimo: <último id usado> }
 
 let eqRowSeq = 0;                 // gerador de ids únicos para linhas de equipamento
 const conferenciaDevolucaoDados = {}; // cache: uid da linha -> {estado, obs}
@@ -679,64 +689,80 @@ function formatarCodigo(n){
   return 'EMP-' + String(n).padStart(6,'0');
 }
 
-// O código (EMP-000123) e a data de emissão são gerados pelo banco — aqui é só uma prévia
-// aproximada, exibida antes de salvar; o valor definitivo vem da resposta do Supabase.
+// O id sequencial (e portanto o código EMP-000123) é reservado numa transação sobre o documento
+// config/contador — aqui é só uma prévia, exibida antes de salvar; o valor definitivo vem do save.
 async function proximoCodigoPreview(){
-  const { data, error } = await supabaseClient
-    .from('emprestimos').select('id').order('id', { ascending:false }).limit(1);
-  if(error || !data || data.length === 0) return formatarCodigo(1);
-  return formatarCodigo(data[0].id + 1);
+  try{
+    const snap = await docContador.get();
+    const ultimo = snap.exists ? (snap.data().ultimo || 0) : 0;
+    return formatarCodigo(ultimo + 1);
+  }catch(err){
+    console.error(err);
+    return formatarCodigo(1);
+  }
 }
 
-function registroParaLinhaDB(registro){
+function docParaRegistro(doc){
+  const d = doc.data();
   return {
-    status: registro.status,
-    solicitante: registro.solicitante,
-    equipamentos: registro.equipamentos,
-    periodo: registro.periodo,
-    termo_aceito: registro.termoAceito,
-    entrega: registro.entrega,
-    devolucao: registro.devolucao
-  };
-}
-
-function linhaDBParaRegistro(linha){
-  return {
-    id: linha.id,
-    codigo: linha.codigo,
-    dataEmissao: linha.data_emissao,
-    status: linha.status,
-    solicitante: linha.solicitante || {},
-    equipamentos: linha.equipamentos || [],
-    periodo: linha.periodo || {},
-    termoAceito: linha.termo_aceito,
-    entrega: linha.entrega || {},
-    devolucao: linha.devolucao || {}
+    id: d.id,
+    codigo: d.codigo,
+    dataEmissao: d.dataEmissao,
+    status: d.status,
+    solicitante: d.solicitante || {},
+    equipamentos: d.equipamentos || [],
+    periodo: d.periodo || {},
+    termoAceito: !!d.termoAceito,
+    entrega: d.entrega || {},
+    devolucao: d.devolucao || {}
   };
 }
 
 async function salvarRegistro(registro){
-  const payload = registroParaLinhaDB(registro);
-  const consulta = registro.id
-    ? supabaseClient.from('emprestimos').update(payload).eq('id', registro.id).select().single()
-    : supabaseClient.from('emprestimos').insert(payload).select().single();
-  const { data, error } = await consulta;
-  if(error) throw error;
-  return linhaDBParaRegistro(data);
+  const campos = {
+    status: registro.status,
+    solicitante: registro.solicitante,
+    equipamentos: registro.equipamentos,
+    periodo: registro.periodo,
+    termoAceito: registro.termoAceito,
+    entrega: registro.entrega,
+    devolucao: registro.devolucao,
+    atualizadoEm: new Date().toISOString()
+  };
+
+  if(registro.id){
+    const ref = colEmprestimos.doc(String(registro.id));
+    await ref.set(campos, { merge:true });
+    return docParaRegistro(await ref.get());
+  }
+
+  // Novo empréstimo: reserva o próximo id de forma atômica (sem colisão entre computadores).
+  const novoId = await firestoreDb.runTransaction(async (tx)=>{
+    const snap = await tx.get(docContador);
+    const proximo = (snap.exists ? (snap.data().ultimo || 0) : 0) + 1;
+    tx.set(docContador, { ultimo: proximo });
+    tx.set(colEmprestimos.doc(String(proximo)), {
+      ...campos,
+      id: proximo,
+      codigo: formatarCodigo(proximo),
+      dataEmissao: new Date().toISOString()
+    });
+    return proximo;
+  });
+  return docParaRegistro(await colEmprestimos.doc(String(novoId)).get());
 }
 
 async function listarRegistros(){
-  const { data, error } = await supabaseClient
-    .from('emprestimos').select('*').order('data_emissao', { ascending:false });
-  if(error) throw error;
-  return data.map(linhaDBParaRegistro);
+  const snap = await colEmprestimos.get();
+  const lista = snap.docs.map(docParaRegistro);
+  lista.sort((a,b)=> String(b.dataEmissao).localeCompare(String(a.dataEmissao)));
+  return lista;
 }
 
 async function obterRegistroPorId(id){
-  const { data, error } = await supabaseClient
-    .from('emprestimos').select('*').eq('id', id).single();
-  if(error) throw error;
-  return linhaDBParaRegistro(data);
+  const doc = await colEmprestimos.doc(String(id)).get();
+  if(!doc.exists) throw new Error('Registro não encontrado');
+  return docParaRegistro(doc);
 }
 
 /* =========================================================================
