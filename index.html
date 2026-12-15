@@ -368,7 +368,7 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
 <!-- ================================================================= -->
 <section id="view-form">
 
-  <!-- 1. CABEÇALHO -->
+  <!-- CABEÇALHO (código e data de emissão) -->
   <header class="header-card">
     <div class="header-meta">
       Código do empréstimo
@@ -380,9 +380,9 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
   <form id="formEmprestimo" novalidate>
     <input type="hidden" id="recordId" value="">
 
-    <!-- 2. DADOS DO SOLICITANTE -->
+    <!-- 1. DADOS DO SOLICITANTE -->
     <fieldset class="section-card">
-      <legend>2. Dados do Solicitante</legend>
+      <legend>1. Dados do Solicitante</legend>
       <div class="grid">
         <div class="field span-2">
           <label for="solNome">Nome completo <span class="obrig">*</span></label>
@@ -432,9 +432,9 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
       </div>
     </fieldset>
 
-    <!-- 3. TABELA DE EQUIPAMENTOS -->
+    <!-- 2. TABELA DE EQUIPAMENTOS -->
     <fieldset class="section-card">
-      <legend>3. Equipamentos Emprestados</legend>
+      <legend>2. Equipamentos Emprestados</legend>
       <p class="section-hint">Adicione uma linha para cada equipamento entregue. Não há limite de itens.</p>
       <div class="table-wrap">
         <table class="equip-table" id="tabelaEquipamentos">
@@ -458,9 +458,9 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
       </div>
     </fieldset>
 
-    <!-- 4. PERÍODO DO EMPRÉSTIMO -->
+    <!-- 3. PERÍODO DO EMPRÉSTIMO -->
     <fieldset class="section-card">
-      <legend>4. Período do Empréstimo</legend>
+      <legend>3. Período do Empréstimo</legend>
       <div class="grid">
         <div class="field">
           <label for="dataRetirada">Data/hora de retirada <span class="obrig">*</span></label>
@@ -484,9 +484,9 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
       </div>
     </fieldset>
 
-    <!-- 5. TERMO DE RESPONSABILIDADE -->
+    <!-- 4. TERMO DE RESPONSABILIDADE -->
     <fieldset class="section-card">
-      <legend>5. Termo de Responsabilidade</legend>
+      <legend>4. Termo de Responsabilidade</legend>
       <!-- TEXTO DO TERMO: edite as cláusulas abaixo conforme a política institucional -->
       <div class="termo-box">
         <h3>1. Guarda e conservação</h3>
@@ -498,7 +498,7 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
         <h3>4. Ressarcimento</h3>
         <p>Em caso de perda, dano irreparável ou extravio, o(a) solicitante deverá ressarcir a Faculdade FCO pelo valor de mercado do bem ou por sua reposição por equipamento de especificação equivalente, a critério da Coordenação de TI.</p>
         <h3>5. Prazo de devolução</h3>
-        <p>O equipamento deverá ser devolvido até a data/hora prevista informada na Seção 4. O atraso na devolução, sem justificativa aceita previamente pela TI, poderá acarretar advertência, suspensão temporária do direito a novos empréstimos e demais medidas cabíveis previstas no regimento interno.</p>
+        <p>O equipamento deverá ser devolvido até a data/hora prevista informada na Seção 3. O atraso na devolução, sem justificativa aceita previamente pela TI, poderá acarretar advertência, suspensão temporária do direito a novos empréstimos e demais medidas cabíveis previstas no regimento interno.</p>
         <h3>6. Aceite</h3>
         <p>Ao marcar a opção abaixo e assinar este termo, o(a) solicitante declara ter lido, compreendido e concordado integralmente com as cláusulas aqui descritas.</p>
       </div>
@@ -509,9 +509,9 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
       <span class="msg-erro" data-erro-de="termoAceito"></span>
     </fieldset>
 
-    <!-- 6. ASSINATURAS DE ENTREGA -->
+    <!-- 5. ASSINATURAS DE ENTREGA -->
     <fieldset class="section-card">
-      <legend>6. Assinaturas — Entrega do Equipamento</legend>
+      <legend>5. Assinaturas — Entrega do Equipamento</legend>
       <div class="grid">
         <div class="field">
           <label>Assinatura do solicitante</label>
@@ -540,9 +540,9 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
       </div>
     </fieldset>
 
-    <!-- 7. CONTROLE DE DEVOLUÇÃO -->
+    <!-- 6. CONTROLE DE DEVOLUÇÃO -->
     <fieldset class="section-card devolucao">
-      <legend>7. Controle de Devolução <span style="font-weight:400; font-size:0.8rem; color:var(--cinza-texto)">(preenchido pela TI no momento da devolução)</span></legend>
+      <legend>6. Controle de Devolução <span style="font-weight:400; font-size:0.8rem; color:var(--cinza-texto)">(preenchido pela TI no momento da devolução)</span></legend>
 
       <div class="grid">
         <div class="field">
@@ -561,7 +561,7 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
       </div>
 
       <h3 style="font-size:0.92rem; margin:18px 0 8px;">Conferência do estado dos equipamentos</h3>
-      <p class="section-hint" style="margin-top:-4px;">Gerada automaticamente a partir da lista de equipamentos da Seção 3.</p>
+      <p class="section-hint" style="margin-top:-4px;">Gerada automaticamente a partir da lista de equipamentos da Seção 2.</p>
       <div id="conferenciaDevolucaoContainer" class="grid"><!-- gerado via JS --></div>
 
       <div class="field" style="margin-top:14px;">
@@ -840,7 +840,7 @@ function lerEquipamentosDoDOM(){
 }
 
 /* =========================================================================
-   CONFERÊNCIA DE DEVOLUÇÃO (Seção 7) — sincronizada com a Seção 3
+   CONFERÊNCIA DE DEVOLUÇÃO (Seção 6) — sincronizada com a Seção 2
    ========================================================================= */
 const ROTULO_ESTADO = { novo:'Novo', bom:'Bom', regular:'Regular', avarias:'Com avarias' };
 
@@ -858,7 +858,7 @@ function renderizarConferenciaDevolucao(){
   });
 
   if(equipamentos.length === 0){
-    container.innerHTML = '<p class="section-hint" style="margin:0;">Nenhum equipamento adicionado na Seção 3 ainda.</p>';
+    container.innerHTML = '<p class="section-hint" style="margin:0;">Nenhum equipamento adicionado na Seção 2 ainda.</p>';
     return;
   }
 
