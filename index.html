@@ -102,6 +102,8 @@ h1,h2,h3{ color: var(--azul-fco); margin:0 0 4px; font-weight:600; }
   flex-wrap: wrap;
   margin-bottom: 40px;
 }
+/* mesma cor e letra dos títulos de seção (ex.: "1. Dados do Solicitante") */
+.form-titulo{ margin:0 auto 0 0; padding-left:40px; font-size:1.05rem; font-weight:600; color:var(--azul-fco); }
 #view-form .header-card{ background:transparent; border:none; box-shadow:none; padding:0; margin-bottom:24px; } /* sem cartão branco: só o quadro do código */
 .header-title{ flex:1; text-align:center; }
 .header-title h1{ font-size:1.6rem; font-weight:600; color:#183C6A; letter-spacing:0; } /* mesma cor da logo */
@@ -356,6 +358,7 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
 
   <!-- CABEÇALHO (código e data de emissão) -->
   <header class="header-card">
+    <h1 class="form-titulo">Formulário de Empréstimo</h1>
     <div class="header-meta">
       Código do empréstimo
       <strong id="campoCodigoEmprestimo">EMP-000001</strong>
