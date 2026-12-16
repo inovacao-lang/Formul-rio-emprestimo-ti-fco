@@ -82,6 +82,16 @@ h1,h2,h3{ color: var(--azul-fco); margin:0 0 4px; font-weight:600; }
   border-color: #fff;
 }
 
+.topnav-direita{ margin-left:auto; display:flex; align-items:center; gap:18px; }
+.topnav-central{
+  display:inline-flex; align-items:center; gap:8px; color:#fff; text-decoration:none;
+  font-weight:600; font-size:0.92rem; padding:8px 16px;
+  border:1px solid rgba(255,255,255,0.45); border-radius:4px; transition: background .15s ease;
+}
+.topnav-central:hover{ background: rgba(255,255,255,0.16); }
+.topnav-central:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.topnav-logo{ height:40px; width:auto; display:block; }
+
 .container{
   max-width: 1000px;
   margin: 0 auto;
@@ -347,6 +357,13 @@ table.tabela-gestao tr.linha-emprestimo:hover td{ background: rgba(0,99,242,0.06
 <nav class="topnav" role="tablist" aria-label="Navegação do sistema">
   <button type="button" id="tab-btn-form" role="tab" aria-selected="true" onclick="mostrarView('form')">Formulário de Empréstimo</button>
   <button type="button" id="tab-btn-gestao" role="tab" aria-selected="false" onclick="mostrarView('gestao')">Relatório de Empréstimos</button>
+  <div class="topnav-direita">
+    <a class="topnav-central" href="https://central-ti-fco.vercel.app/" target="_blank" rel="noopener" title="Abrir o painel CENTRAL TI">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      CENTRAL TI
+    </a>
+    <img class="topnav-logo" src="logo-fco-branca.webp" alt="Faculdade FCO" width="82" height="40">
+  </div>
 </nav>
 
 <div class="container">
